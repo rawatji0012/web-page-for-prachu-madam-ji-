@@ -1,0 +1,794 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+<title>A Special Gift For You ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root {
+    --pink: #f58eae;
+    --dark-pink: #c85b83;
+    --light-pink: #fff0f5;
+    --cream: #fffaf5;
+    --text: #80546a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    min-height: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 15% 20%, #ffffff 0%, transparent 30%),
+        radial-gradient(circle at 85% 75%, #ffdce9 0%, transparent 35%),
+        linear-gradient(135deg, #fff7fa, #ffe8ef, #fff6ee);
+}
+
+/* =================================
+   BACKGROUND DECORATIONS
+================================= */
+
+.background-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: #ffb6cd;
+    filter: blur(120px);
+    opacity: .25;
+    pointer-events: none;
+    transition: opacity 1s ease;
+}
+
+.glow-one {
+    top: -150px;
+    left: -100px;
+}
+
+.glow-two {
+    bottom: -150px;
+    right: -100px;
+}
+
+/* =================================
+   LOVE EMOJI RAIN
+================================= */
+
+.rain {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.rain-item {
+    position: absolute;
+    top: -60px;
+    opacity: 0;
+    animation: naturalFall linear forwards;
+    user-select: none;
+}
+
+@keyframes naturalFall {
+    0% {
+        transform: translate3d(0, -5vh, 0) rotate(-15deg);
+        opacity: 0;
+    }
+
+    12% {
+        opacity: .85;
+    }
+
+    85% {
+        opacity: .8;
+    }
+
+    100% {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+/* =================================
+   MAIN PAGE
+================================= */
+
+.page {
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.content {
+    width: 100%;
+    max-width: 750px;
+    margin: auto;
+    padding: 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* =================================
+   TOP LABEL
+================================= */
+
+.top-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #c47c97;
+    margin-bottom: 18px;
+
+    opacity: 0;
+    animation: fadeUp 1s ease 1s forwards;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+    }
+}
+
+/* =================================
+   GIFT MESSAGE
+================================= */
+
+.gift-message {
+    width: 100%;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(25px, 4vw, 48px);
+    color: var(--dark-pink);
+    line-height: 1.3;
+    padding: 0 10px;
+    margin-bottom: 20px;
+
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition: all 1s ease;
+}
+
+.gift-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gift-subtitle {
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: #aa7b8e;
+    letter-spacing: .5px;
+    margin-top: 8px;
+}
+
+/* =================================
+   LETTER IMAGE
+================================= */
+
+.letter-container {
+    width: min(65vw, 380px);
+    max-height: 45svh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    transform: scale(.08) rotate(-12deg);
+
+    transition:
+        transform 1.5s cubic-bezier(.18,.89,.32,1.28),
+        opacity 1s ease;
+}
+
+.letter-container.show {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+}
+
+.letter-container img {
+    width: 100%;
+    max-height: 45svh;
+    height: auto;
+    object-fit: contain;
+    display: block;
+
+    filter: drop-shadow(0 20px 30px rgba(166, 91, 119, .25));
+}
+
+/* =================================
+   OPEN BUTTON SECTION
+================================= */
+
+.open-section {
+    width: 100%;
+    margin-top: -5px;
+    padding: 5px 0 10px;
+
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition: all .9s ease;
+}
+
+.open-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.open-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(21px, 3vw, 27px);
+    color: #b86b88;
+    margin-bottom: 12px;
+}
+
+.open-btn {
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid #f6b3c9;
+    padding: 15px 43px;
+    border-radius: 50px;
+
+    background: linear-gradient(135deg, #ffb6ce, #ed83a6);
+    color: white;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    box-shadow: 0 10px 25px #e88eac55;
+    transition: .3s ease;
+}
+
+.open-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px #e88eac77;
+}
+
+.open-btn:active {
+    transform: scale(.95);
+}
+
+.open-btn span {
+    margin-left: 8px;
+}
+
+.bottom-note {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #bd91a3;
+    margin-top: 14px;
+    padding-bottom: 5px;
+}
+
+/* =================================
+   FLOATING HEARTS
+================================= */
+
+.corner-heart {
+    position: fixed;
+    font-size: 23px;
+    opacity: .35;
+    animation: floatHeart 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.heart-one {
+    top: 15%;
+    left: 10%;
+}
+
+.heart-two {
+    bottom: 15%;
+    right: 10%;
+    animation-delay: 1.5s;
+}
+
+@keyframes floatHeart {
+    0%, 100% {
+        transform: translateY(0) rotate(-10deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(10deg);
+    }
+}
+
+/* =================================
+   FALLING PAGE TRANSITION
+================================= */
+
+.fall-away {
+    animation: fallAway 1.15s cubic-bezier(.55,.05,.8,.3) forwards !important;
+    pointer-events: none !important;
+}
+
+@keyframes fallAway {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0) scale(1);
+    }
+
+    35% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(115vh) rotate(35deg) scale(.65);
+    }
+}
+
+/* =================================
+   SECOND PAGE
+   INTENTIONALLY LEFT BLANK
+================================= */
+
+#secondPage {
+    display: none;
+    opacity: 0;
+    background:
+        radial-gradient(circle at 15% 15%, #fff 0%, transparent 30%),
+        linear-gradient(135deg, #fff2f6, #ffe3ed, #fff7f0);
+}
+
+#secondPage.show {
+    display: flex;
+    animation: secondPageIn 1.4s ease forwards;
+}
+
+@keyframes secondPageIn {
+    from {
+        opacity: 0;
+        transform: scale(1.04);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =================================
+   TABLETS
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .page {
+        padding: 15px;
+    }
+
+    .letter-container {
+        width: min(72vw, 350px);
+    }
+
+    .letter-container img {
+        max-height: 42svh;
+    }
+
+    .top-label {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+}
+
+/* =================================
+   MOBILE PHONES
+================================= */
+
+@media screen and (max-width: 480px) {
+
+    .page {
+        padding: 12px;
+    }
+
+    .content {
+        padding: 5px;
+    }
+
+    .gift-message {
+        font-size: clamp(27px, 8vw, 36px);
+        margin-bottom: 12px;
+    }
+
+    .letter-container {
+        width: min(82vw, 320px);
+        max-height: 38svh;
+    }
+
+    .letter-container img {
+        max-height: 38svh;
+    }
+
+    .open-section {
+        margin-top: 0;
+    }
+
+    .open-text {
+        font-size: 23px;
+    }
+
+    .open-btn {
+        padding: 13px 28px;
+        font-size: 12px;
+    }
+
+    .bottom-note {
+        font-size: 9px;
+        margin-top: 12px;
+    }
+
+    .corner-heart {
+        font-size: 18px;
+    }
+}
+
+/* =================================
+   SMALL PHONES
+================================= */
+
+@media screen and (max-width: 360px) {
+
+    .letter-container {
+        width: 78vw;
+    }
+
+    .letter-container img {
+        max-height: 34svh;
+    }
+
+    .gift-message {
+        font-size: 26px;
+    }
+
+    .open-text {
+        font-size: 21px;
+    }
+
+    .open-btn {
+        padding: 12px 23px;
+    }
+}
+
+/* =================================
+   SHORT HEIGHT SCREENS
+================================= */
+
+@media screen and (max-height: 650px) {
+
+    .page {
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .top-label {
+        margin-bottom: 8px;
+    }
+
+    .gift-message {
+        margin-bottom: 8px;
+    }
+
+    .letter-container {
+        width: min(55vw, 300px);
+        max-height: 34svh;
+    }
+
+    .letter-container img {
+        max-height: 34svh;
+    }
+
+    .open-section {
+        margin-top: 0;
+    }
+
+    .open-text {
+        margin-bottom: 8px;
+    }
+
+    .bottom-note {
+        margin-top: 7px;
+    }
+}
+
+/* =================================
+   TOUCHSCREEN
+================================= */
+
+@media (hover: none) {
+    .open-btn:hover {
+        transform: none;
+    }
+
+    .open-btn:active {
+        transform: scale(.96);
+    }
+}
+
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+
+<div class="background-glow glow-one"></div>
+<div class="background-glow glow-two"></div>
+
+<!-- LOVE EMOJI RAIN -->
+
+<div class="rain" id="rain"></div>
+
+
+<!-- FIRST PAGE -->
+
+<section class="page" id="firstPage">
+
+    <div class="content" id="firstContent">
+
+        <div class="top-label">
+            A LITTLE SURPRISE FOR SOMEONE SPECIAL
+        </div>
+
+        <div class="gift-message" id="giftMessage">
+
+            Aapke liye ek gift hai, Madam! 💗
+
+            <div class="gift-subtitle">
+                Something special, made with lots of love...
+            </div>
+
+        </div>
+
+        <!-- LETTER IMAGE -->
+
+        <div class="letter-container" id="letterContainer">
+
+            <img src="letter.png" alt="A special letter for you">
+
+        </div>
+
+        <!-- OPEN BUTTON -->
+
+        <div class="open-section" id="openSection">
+
+            <div class="open-text">
+                A little surprise is waiting for you...
+            </div>
+
+            <button class="open-btn" id="openButton">
+                OPEN YOUR GIFT <span>💌</span>
+            </button>
+
+            <div class="bottom-note">
+                MADE WITH LOVE, JUST FOR YOU ♡
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FLOATING HEARTS -->
+
+    <div class="corner-heart heart-one">💗</div>
+    <div class="corner-heart heart-two">💕</div>
+
+</section>
+
+
+<!-- SECOND PAGE - WAITING FOR YOUR DESIGN -->
+
+<section class="page" id="secondPage">
+
+    <!-- Your second page design and letter will go here later. -->
+
+</section>
+
+
+<script>
+
+/* =================================
+   NATURAL EMOJI RAIN
+================================= */
+
+const rain = document.getElementById('rain');
+
+const emojis = [
+    '💗',
+    '💕',
+    '💖',
+    '💘',
+    '💝',
+    '❤️',
+    '🩷',
+    '💓',
+    '🌷',
+    '💞',
+    '😘',
+    '🦋',
+    '✨',
+    '💌'
+];
+
+let rainTimer;
+
+function createRain() {
+
+    const item = document.createElement('span');
+
+    item.className = 'rain-item';
+
+    item.textContent =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    const size = 13 + Math.random() * 20;
+
+    const duration = 6 + Math.random() * 6;
+
+    item.style.left = Math.random() * 100 + 'vw';
+
+    item.style.fontSize = size + 'px';
+
+    item.style.setProperty(
+        '--drift',
+        (Math.random() * 120 - 60) + 'px'
+    );
+
+    item.style.animationDuration = duration + 's';
+
+    rain.appendChild(item);
+
+    setTimeout(() => {
+        item.remove();
+    }, duration * 1000 + 200);
+
+}
+
+
+// Start rain gradually
+
+createRain();
+
+rainTimer = setInterval(createRain, 350);
+
+
+/* =================================
+   INTRODUCTION ANIMATIONS
+================================= */
+
+// Gift message after 4.5 seconds
+
+setTimeout(() => {
+
+    document
+        .getElementById('giftMessage')
+        .classList.add('show');
+
+}, 4500);
+
+
+// Letter appears after 7.2 seconds
+
+setTimeout(() => {
+
+    document
+        .getElementById('letterContainer')
+        .classList.add('show');
+
+}, 7200);
+
+
+// Open button appears after 9 seconds
+
+setTimeout(() => {
+
+    document
+        .getElementById('openSection')
+        .classList.add('show');
+
+}, 9000);
+
+
+/* =================================
+   OPEN BUTTON - FALLING TRANSITION
+================================= */
+
+
+/* =================================
+   OPEN BUTTON - PAGE 2 TRANSITION
+================================= */
+
+let opened = false;
+
+document.getElementById('openButton').addEventListener('click', function() {
+
+    if (opened) return;
+    opened = true;
+
+    const firstPage = document.getElementById('firstPage');
+
+    clearInterval(rainTimer);
+
+    // Let existing rain fall away
+    document.querySelectorAll('.rain-item').forEach(item => {
+        item.classList.add('fall-away');
+    });
+
+    // Original falling transition
+    const elements = firstPage.querySelectorAll(
+        '.top-label, .gift-message, .letter-container, .open-section, .corner-heart'
+    );
+
+    elements.forEach((element, index) => {
+        element.style.animationDelay = (index * 0.12) + 's';
+        element.classList.add('fall-away');
+    });
+
+    document.querySelectorAll('.background-glow').forEach(glow => {
+        glow.style.opacity = '0';
+    });
+
+    firstPage.style.pointerEvents = 'none';
+
+    // Open the connected second page
+    setTimeout(() => {
+        window.location.href = 'page2.html';
+    }, 1600);
+
+});
+
+</script>
+
+</body>
+</html>

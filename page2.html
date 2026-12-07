@@ -1,0 +1,1026 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f5">
+
+<title>For My Prachuuu ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =================================
+   GLOBAL STYLING
+================================= */
+
+:root {
+    --pink: #f58eae;
+    --dark-pink: #c85b83;
+    --light-pink: #fff0f5;
+    --cream: #fffaf5;
+    --text: #80546a;
+    --soft-text: #b98a9c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: hidden;
+
+    background: #fff4f7;
+
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+
+    position: relative;
+}
+
+
+/* =================================
+   BEAUTIFUL BACKGROUND
+================================= */
+
+.background-design {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(255,255,255,.95),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            rgba(255,213,228,.75),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #fff8fa 0%,
+            #ffeaf1 45%,
+            #fff6f0 100%
+        );
+}
+
+.background-design::before,
+.background-design::after {
+    content: "";
+    position: absolute;
+
+    border-radius: 50%;
+    filter: blur(2px);
+}
+
+.background-design::before {
+    width: 340px;
+    height: 340px;
+
+    top: -120px;
+    right: -100px;
+
+    background: rgba(255,255,255,.55);
+}
+
+.background-design::after {
+    width: 400px;
+    height: 400px;
+
+    bottom: -180px;
+    left: -130px;
+
+    background: rgba(255,191,213,.20);
+}
+
+.background-decoration {
+    position: fixed;
+    z-index: -3;
+
+    pointer-events: none;
+
+    color: rgba(204,112,148,.14);
+
+    font-size: 85px;
+
+    animation: gentleFloat 7s ease-in-out infinite;
+}
+
+.decoration-one {
+    top: 12%;
+    left: 5%;
+}
+
+.decoration-two {
+    right: 5%;
+    top: 65%;
+
+    font-size: 65px;
+
+    animation-delay: -3s;
+}
+
+.decoration-three {
+    left: 12%;
+    bottom: 8%;
+
+    font-size: 45px;
+
+    animation-delay: -5s;
+}
+
+@keyframes gentleFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+    }
+}
+
+
+/* =================================
+   FALLING EMOJI RAIN
+================================= */
+
+.rain {
+    position: fixed;
+    inset: 0;
+
+    z-index: 1;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.rain-item {
+    position: absolute;
+    top: -60px;
+
+    opacity: 0;
+
+    user-select: none;
+
+    animation: naturalFall linear forwards;
+}
+
+@keyframes naturalFall {
+
+    0% {
+        transform: translate3d(0,-5vh,0) rotate(-15deg);
+        opacity: 0;
+    }
+
+    12% {
+        opacity: .75;
+    }
+
+    85% {
+        opacity: .7;
+    }
+
+    100% {
+        transform: translate3d(var(--drift),110vh,0) rotate(40deg);
+        opacity: 0;
+    }
+}
+
+
+/* =================================
+   MAIN LETTER WRAPPER
+================================= */
+
+.letter-wrapper {
+    position: relative;
+    z-index: 5;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 65px 15px 30px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+.letter-wrapper.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =================================
+   LETTER CARD
+================================= */
+
+.letter-card {
+    position: relative;
+
+    width: min(750px, 96%);
+
+    background: rgba(255,250,247,.96);
+
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 14px;
+
+    padding: 42px 58px;
+
+    box-shadow:
+        0 20px 75px rgba(150,75,110,.12),
+        0 3px 12px rgba(150,75,110,.05);
+
+    transform: translateY(25px) scale(.94);
+    opacity: 0;
+
+    transition:
+        transform 1.3s cubic-bezier(.18,.89,.32,1.15),
+        opacity 1.2s ease;
+}
+
+.letter-card.show {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+
+/* =================================
+   CARD DECORATION
+================================= */
+
+.card-decoration {
+    text-align: center;
+    margin-bottom: 23px;
+}
+
+.card-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+
+    color: #c18ca0;
+
+    text-transform: uppercase;
+}
+
+.card-flower {
+    font-size: 24px;
+    margin-top: 12px;
+}
+
+.card-title {
+    text-align: center;
+
+    font-family: 'Dancing Script', cursive;
+
+    font-size: clamp(29px,4vw,39px);
+    line-height: 1.4;
+
+    color: var(--dark-pink);
+}
+
+.card-subtitle {
+    text-align: center;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    color: #b98a9c;
+
+    margin-top: 9px;
+}
+
+.card-line {
+    width: 70px;
+    height: 1px;
+
+    margin: 24px auto 28px;
+
+    background: #edb6c9;
+}
+
+
+/* =================================
+   LETTER CONTENT
+================================= */
+
+.letter-content {
+    font-size: 13px;
+    line-height: 2;
+
+    font-weight: 300;
+    letter-spacing: .1px;
+
+    color: #755666;
+
+    overflow-wrap: anywhere;
+}
+
+.letter-content p {
+    margin-bottom: 22px;
+}
+
+.letter-content .special {
+    font-family: 'Dancing Script', cursive;
+
+    color: #c15e85;
+
+    font-size: 21px;
+    line-height: 1.65;
+}
+
+.letter-content .highlight {
+    color: #c15e85;
+    font-weight: 500;
+}
+
+.typing-cursor {
+    display: inline-block;
+
+    width: 2px;
+    height: 14px;
+
+    margin-left: 3px;
+
+    background: #e78ba9;
+
+    vertical-align: middle;
+
+    animation: blink .7s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* =================================
+   LETTER ENDING
+================================= */
+
+.letter-ending {
+    display: none;
+
+    opacity: 0;
+
+    text-align: center;
+
+    margin-top: 35px;
+    padding-top: 28px;
+
+    border-top: 1px solid #f0d7df;
+
+    transition: opacity 1.5s ease;
+}
+
+.ending-flower {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.ending-title {
+    font-family: 'Dancing Script', cursive;
+
+    font-size: 28px;
+    line-height: 1.5;
+
+    color: #c15e85;
+}
+
+.ending-small {
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    color: #bd91a3;
+
+    margin-top: 15px;
+}
+
+
+/* =================================
+   BACK BUTTON
+================================= */
+
+.back-section {
+    text-align: center;
+
+    padding: 38px 10px 30px;
+
+    opacity: 0;
+    transform: translateY(20px);
+
+    transition: all 1.2s ease;
+}
+
+.back-section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.back-btn {
+    display: inline-block;
+
+    text-decoration: none;
+
+    padding: 14px 34px;
+
+    border-radius: 50px;
+    border: 1px solid #f6b3c9;
+
+    background: linear-gradient(
+        135deg,
+        #ffb6ce,
+        #ed83a6
+    );
+
+    color: white;
+
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+
+    box-shadow: 0 10px 25px #e88eac55;
+
+    transition: .3s ease;
+}
+
+.back-btn:hover {
+    transform: translateY(-4px);
+
+    box-shadow: 0 15px 30px #e88eac77;
+}
+
+.back-note {
+    font-family: 'Dancing Script', cursive;
+
+    font-size: 22px;
+
+    color: #b45e7c;
+
+    margin-top: 17px;
+}
+
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media(max-width:600px) {
+
+    .letter-wrapper {
+        padding: 35px 8px 20px;
+    }
+
+    .letter-card {
+        width: 98%;
+        padding: 29px 21px;
+    }
+
+    .letter-content {
+        font-size: 12px;
+        line-height: 1.95;
+    }
+
+    .letter-content .special {
+        font-size: 20px;
+    }
+
+    .card-title {
+        font-size: 29px;
+    }
+
+    .card-label {
+        font-size: 8px;
+        letter-spacing: 3px;
+    }
+
+    .ending-title {
+        font-size: 25px;
+    }
+
+    .decoration-one {
+        left: -15px;
+    }
+
+    .decoration-two {
+        right: -15px;
+    }
+}
+
+@media(max-width:360px) {
+
+    .letter-card {
+        padding: 25px 17px;
+    }
+
+    .letter-content {
+        font-size: 11px;
+    }
+
+    .card-title {
+        font-size: 26px;
+    }
+}
+
+
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =================================
+     BACKGROUND
+================================= -->
+
+<div class="background-design"></div>
+
+<div class="background-decoration decoration-one">♡</div>
+<div class="background-decoration decoration-two">✿</div>
+<div class="background-decoration decoration-three">♡</div>
+
+
+<!-- =================================
+     FALLING HEARTS AND FLOWERS
+================================= -->
+
+<div class="rain" id="rain"></div>
+
+
+<!-- =================================
+     LETTER
+================================= -->
+
+<main class="letter-wrapper" id="letterWrapper">
+
+    <section class="letter-card" id="letterCard">
+
+        <div class="card-decoration">
+
+            <div class="card-label">
+                A LITTLE LETTER FROM MY HEART
+            </div>
+
+            <div class="card-flower">
+                🌷 ♡ 🌷
+            </div>
+
+        </div>
+
+
+        <h1 class="card-title">
+            Happy International Letter Day
+        </h1>
+
+
+        <div class="card-subtitle">
+            TO MY FAVOURITE PERSON
+        </div>
+
+
+        <div class="card-line"></div>
+
+
+        <div class="letter-content" id="letterContent"></div>
+
+
+        <div class="letter-ending" id="letterEnding">
+
+            <div class="ending-flower">
+                💌 🌷 🦋
+            </div>
+
+            <div class="ending-title">
+                Forever sending you all my love,
+                <br>
+                one little letter at a time. ❤️
+            </div>
+
+            <div class="ending-small">
+                YOURS, WITH LOTS OF LOVE
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BACK BUTTON -->
+
+    <div class="back-section" id="backSection">
+
+        <a href="./index.html" class="back-btn">
+            ♡ BACK TO OUR BEGINNING
+        </a>
+
+        <div class="back-note">
+            And I would still choose you, every time. 💗
+        </div>
+
+    </div>
+
+</main>
+
+
+<script>
+
+/* =================================
+   RAIN EFFECT
+================================= */
+
+const rain = document.getElementById('rain');
+
+const emojis = [
+    '💗',
+    '💕',
+    '💖',
+    '💘',
+    '💝',
+    '❤️',
+    '🩷',
+    '💓',
+    '🌷',
+    '💞',
+    '🦋',
+    '✨',
+    '💌'
+];
+
+let rainTimer;
+
+function createRain() {
+
+    const item = document.createElement('span');
+
+    item.className = 'rain-item';
+
+    item.textContent =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    const size = 13 + Math.random() * 17;
+    const duration = 7 + Math.random() * 6;
+
+    item.style.left = Math.random() * 100 + 'vw';
+
+    item.style.fontSize = size + 'px';
+
+    item.style.setProperty(
+        '--drift',
+        (Math.random() * 120 - 60) + 'px'
+    );
+
+    item.style.animationDuration = duration + 's';
+
+    rain.appendChild(item);
+
+    setTimeout(() => {
+        item.remove();
+    }, duration * 1000 + 300);
+
+}
+
+function startRain() {
+
+    createRain();
+
+    rainTimer = setInterval(createRain, 550);
+
+}
+
+
+/* =================================
+   LETTER OPENING ANIMATION
+================================= */
+
+let openingStarted = false;
+
+const letterWrapper = document.getElementById('letterWrapper');
+const letterCard = document.getElementById('letterCard');
+
+function startOpening() {
+
+    if (openingStarted) return;
+
+    openingStarted = true;
+
+    // Show the letter section
+    setTimeout(() => {
+
+        letterWrapper.classList.add('show');
+
+    }, 400);
+
+
+    // Letter card gently appears
+    setTimeout(() => {
+
+        letterCard.classList.add('show');
+
+    }, 900);
+
+
+    // Start writing the letter
+    setTimeout(() => {
+
+        startLetter();
+
+    }, 2200);
+
+}
+
+
+/* =================================
+   LETTER CONTENT
+================================= */
+
+const paragraphs = [
+
+{
+text: "To my favourite person, my darlinggg, my bacchaaa, my Prachuuu! ❤️",
+special: true
+},
+
+{
+text: "Happiest International Letter Dayyyy, my loveeee!! 🥹❤️",
+special: true
+},
+
+{
+text: "Prachuuuu, aaj letter day hai toh socha ki aapke liye kuch likhun, kuch aisa jo aap jab bhi padho toh aapke face par ek pyaari si smile aa jaaye. Waise toh main aapko roz hi apni feelings batata rehta hoon, kabhi messages mein, kabhi calls par, kabhi chhoti-chhoti baaton mein, but today I just want to put a little more of my heart into words. I don't know ki main apni feelings ko kitne achhe se words mein explain kar paunga, but I really want you to know how much you mean to me. ❤️"
+},
+
+{
+text: "Meri Prachuuu, honestly, kabhi-kabhi main sochta hoon ki aapko kaise bataun ki aap meri life mein kitni important ho. Aap sirf ek person nahi ho jisse main roz baat karta hoon; aap woh person ho jiske saath main apni chhoti se chhoti happiness share karna chahta hoon. Din mein kuch achha ho, kuch funny ho, kuch annoying ho ya bas koi random si baat yaad aa jaaye, mera mann karta hai sabse pehle aapko bataun. Aapka message aana, aapki awaaz sunna, aapki silly baatein aur aapka woh cute sa way of expressing things — pata nahi kyun, but these little things make me genuinely happy. Kabhi-kabhi toh aapse baat karte hue time ka pata hi nahi chalta. Aur jab baat khatam hoti hai na, tab bhi mann karta hai ki thodi der aur baat kar lein. 😭❤️"
+},
+
+{
+text: "Darlinggg, I want you to know that I love you not just for the way you make me happy, but for the person you are. I love your little habits, your random talks, your childish side, your cute reactions, your laughter, your caring nature and even those moments when you get annoyed with me. I love discovering little things about you that make you who you are. Aapko mere saamne hamesha perfect banne ki zaroorat nahi hai, bacchaaa. You can be happy, sad, silly, emotional, confused, excited or even a little dramatic — you can always be yourself. I want you to feel comfortable sharing your thoughts with me, telling me about your day, talking about your dreams and even sharing the things that bother you. I may not always have the perfect words, but I genuinely want to listen, understand and be there for you."
+},
+
+{
+text: "And you know what, my love? I don't want our relationship to be just about saying I love you a thousand times. I want us to show it through little efforts, through understanding each other, through being honest, through listening patiently and through never taking each other's feelings for granted. I want us to keep learning about each other, keep growing together and keep making efforts even on the ordinary days. I know we both have our own moods, our own thoughts and sometimes misunderstandings too, but I hope we always remember that we're on the same side. I want us to handle things with love, patience and honesty. I want to celebrate your smallest achievements, encourage you when something feels difficult and remind you how capable you are whenever you doubt yourself. Your happiness matters to me, your dreams matter to me and YOU matter to me, more than I can properly explain. 🥹💗"
+},
+
+{
+text: "Prachuuu, I wish I could give you this letter while sitting right in front of you. I wish I could see your expressions while reading every single line, watch that cute smile appear on your face and tell you everything written here while looking into your eyes. I wish I could end this letter with the biggest hug everrrr. And until that happens, I hope these words carry at least a little bit of the love I have for you. Distance sometimes makes me miss the simplest things so much — seeing you, listening to you, sitting beside you and spending those ordinary little moments together. But even from a distance, I want you to feel appreciated, valued and loved. I want to keep giving you reasons to smile, not just on special occasions like today, but on random ordinary days too. ❤️🫂"
+},
+
+{
+text: "One more thing, meri jaan, please never underestimate how special you are to me. You don't have to do something extraordinary to make me love you. You don't have to prove anything or constantly find ways to make me happy. Your presence, your efforts and the person you are already mean so much to me. I am genuinely grateful that we have shared these beautiful months and that I get to call you my Prachuuu. I hope we have countless more letters to write, countless more memories to make, countless more special days to celebrate and countless more reasons to be grateful for each other. I want to look back one day and smile at how far we've come, remembering all the little things that made our journey ours."
+},
+
+{
+text: "So, my bacchaaa, on this International Letter Day, here's one thing I want you to remember: I LOVE YOU. Not just in the easy moments, not just when everything is perfect, but with the intention of understanding you, respecting you, appreciating you and continuing to make efforts for us. I hope I can keep making you feel as special as you are to me. I hope you never have to question whether you are loved, because I want my actions to remind you of that every single day. ❤️"
+},
+
+{
+text: "Happiest International Letter Day once again, my sweetest Prachuuu!! 💌🌷",
+special: true
+},
+
+{
+text: "LOTS AND LOTSSSS OF LOVE TO YOUUUU, MERA BACCHAAAA! I LOVE YOUUUU SOOOOO MUCHHHH, MY DARLINGGGG, MY PRINCESSSS, MY KUCHUPUCHHHH, MY FAVOURITE GIRLLLLL! ❤️🫂🎀",
+special: true
+}
+
+];
+
+
+/* =================================
+   WORD-BY-WORD TYPING
+================================= */
+
+const letterContent = document.getElementById('letterContent');
+
+const letterEnding = document.getElementById('letterEnding');
+
+const backSection = document.getElementById('backSection');
+
+let paragraphIndex = 0;
+let wordIndex = 0;
+
+let typingFinished = false;
+let userScrolled = false;
+
+let currentParagraph = null;
+
+
+function startLetter() {
+
+    if (typingFinished) return;
+
+
+    // All paragraphs have been written
+    if (paragraphIndex >= paragraphs.length) {
+
+        finishLetter();
+
+        return;
+
+    }
+
+
+    const data = paragraphs[paragraphIndex];
+
+
+    // Create a new paragraph
+    if (wordIndex === 0) {
+
+        currentParagraph = document.createElement('p');
+
+        if (data.special) {
+
+            currentParagraph.classList.add('special');
+
+        }
+
+        letterContent.appendChild(currentParagraph);
+
+    }
+
+
+    // Split paragraph into words
+    const words = data.text.split(' ');
+
+
+    // Write the next word
+    currentParagraph.textContent +=
+        (wordIndex === 0 ? '' : ' ') + words[wordIndex];
+
+
+    wordIndex++;
+
+
+    // Automatic scrolling while typing
+    if (!userScrolled) {
+
+        window.scrollTo({
+            top: document.documentElement.scrollHeight,
+            behavior: 'auto'
+        });
+
+    }
+
+
+    // Current paragraph completed
+    if (wordIndex >= words.length) {
+
+        paragraphIndex++;
+
+        wordIndex = 0;
+
+        currentParagraph = null;
+
+        setTimeout(startLetter, 450);
+
+    } else {
+
+        setTimeout(startLetter, 48);
+
+    }
+
+}
+
+
+/* =================================
+   MANUAL SCROLL DETECTION
+================================= */
+
+window.addEventListener('wheel', () => {
+
+    userScrolled = true;
+
+}, { passive: true });
+
+
+window.addEventListener('touchstart', () => {
+
+    userScrolled = true;
+
+}, { passive: true });
+
+
+window.addEventListener('keydown', event => {
+
+    if ([
+
+        'ArrowUp',
+        'ArrowDown',
+        'PageUp',
+        'PageDown',
+        'Home',
+        'End',
+        ' '
+
+    ].includes(event.key)) {
+
+        userScrolled = true;
+
+    }
+
+});
+
+
+/* =================================
+   LETTER COMPLETION
+================================= */
+
+function finishLetter() {
+
+    typingFinished = true;
+
+
+    // Show the final message
+    letterEnding.style.display = 'block';
+
+
+    requestAnimationFrame(() => {
+
+        letterEnding.style.opacity = '1';
+
+    });
+
+
+    // Reveal the Back button
+    setTimeout(() => {
+
+        backSection.classList.add('show');
+
+        if (!userScrolled) {
+
+            window.scrollTo({
+                top: document.documentElement.scrollHeight,
+                behavior: 'smooth'
+            });
+
+        }
+
+    }, 1000);
+
+}
+
+
+/* =================================
+   INITIALIZE PAGE
+================================= */
+
+document.addEventListener('DOMContentLoaded', () => {
+
+    startRain();
+
+    startOpening();
+
+});
+
+</script>
+
+</body>
+</html>
+
+
+
